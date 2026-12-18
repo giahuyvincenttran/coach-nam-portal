@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>Thư viện Coach Nam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#10294a;font:16px/1.6 "Segoe UI",sans-serif}main{width:min(1060px,92%);margin:auto}header,nav,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:24px 0;font-size:21px;font-weight:700}header b{background:#143c82;color:white;padding:4px 11px;border-radius:4px 14px 4px 4px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbd5e1;padding:10px 16px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:#235fc6}header button,.line a{margin-left:auto;font-size:15px}section{position:relative;overflow:hidden;background:#12377b;color:white;padding:42px 5%;border-radius:18px}svg{position:absolute;right:-32px;top:-45px;width:380px;transform:rotate(-16deg)}h1{font:600 clamp(32px,5vw,58px)/1.2 Georgia,serif;letter-spacing:-1.5px;margin:0 0 16px}section div{position:relative}nav{margin:28px 0 16px}input{flex:1;min-width:200px;cursor:text}article{padding:26px;background:white;border-radius:12px;margin:14px 0;border-left:5px solid #315fb2}h2{margin:10px 0 4px;line-height:1.3}p{margin:6px 0;color:#496079}a,summary{color:#1855ac;cursor:pointer}small{background:#fff0cf;color:#7d4a04;padding:3px 10px;border-radius:6px}details{border-top:1px solid #dbe2ed;padding:12px 0;margin-top:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.8 Georgia,serif;max-width:74ch}dialog{border:0;color:inherit;border-radius:14px;width:min(620px,94%);padding:28px}dialog::backdrop{background:#10294a99}textarea{width:100%;height:240px;font:inherit;margin:15px 0}output{color:#496079} @media(max-width:850px){svg{opacity:.18}header{gap:7px;font-size:17px}button,select{padding:9px}nav{gap:7px}input{width:100%;flex:auto}article{padding:17px}}
+
+#shelves{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+#shelves button{font-weight:600;border-radius:24px}
+#shelves [aria-pressed=true]{background:#12377b;color:white}
+nav{margin-top:16px}article{overflow-wrap:anywhere}
+article button{border:0;background:#eaf1fc;color:#143c82;padding:6px 12px;margin:8px 6px 0 0}
+blockquote{font:24px/1.55 Georgia,serif;margin:15px 0}
+details p,article pre{max-width:74ch;color:#1b3555}
+details p{margin:12px 0}summary{font-weight:600}
+h3{margin:24px 0 6px;color:#12377b}
+h4{margin:18px 0 4px}main{padding-bottom:64px}
+@media(max-width:600px){#shelves{display:grid;grid-template-columns:1fr 1fr}#shelves button{font-size:14px;padding:9px 4px}select{font-size:14px;max-width:49%}article .line{gap:6px;font-size:14px}blockquote{font-size:20px}}
+
+[hidden]{display:none!important}
+#access{max-width:600px;margin:32px auto;padding:clamp(19px,4vw,36px);background:white;border:1px solid #dfe6f0;border-radius:16px}
+#access h2{margin:0 0 12px}
+#access label{display:block;font-weight:600;margin:20px 0 6px}
+#access input,#unlock{display:block;width:100%;min-width:0}
+#access input{cursor:text}
+#unlock{color:white;background:#12377b;font-weight:600;margin:12px 0;border:0;padding:13px}
+#unlock:disabled{opacity:.7}
+#access a{display:inline-block;margin-top:6px}
+#notice{color:#923716;font-weight:600}
+#file{font-size:14px}
+#guide{margin-left:auto}
+#logout{margin-left:0}
+@media(max-width:600px){#guide,#logout{font-size:13px}}
+</style>
+<main>
+<header><b>CN</b> Coach Nam <button hidden id="guide">Prompt cho Codex</button><button hidden id="logout">Đóng thư viện</button></header>
+<section><svg viewBox="0 0 360 320" aria-hidden="true"><g id="pages" fill="none" stroke="#86e3d2" stroke-width="1.6"></g></svg><div><h1>Thư viện chuyên sâu</h1><span id="stats">Kho riêng tư · Chỉ dành cho thành viên</span></div></section>
+<div id="access">
+<h2>Mở thư viện riêng</h2>
+<p>GitHub kiểm tra quyền đọc kho của bạn mỗi lần mở thư viện. Trang chỉ dùng mã truy cập cho một lần tải.</p>
+<label for="key">Mã truy cập GitHub</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="github_pat_…" aria-describedby="hint">
+<button id="unlock">Mở thư viện</button>
+<p id="hint">Chỉ dùng fine-grained token có quyền đọc nội dung của riêng kho coach-nam-library. Không nhập mật khẩu GitHub.</p>
+<p id="notice" role="alert"></p>
+<details><summary>Tạo mã đọc cho chủ kho</summary>
+<p>Đăng nhập GitHub bằng tài khoản chủ kho. Chọn thời hạn ngắn, chọn <b>Only select repositories</b> và duy nhất <b>coach-nam-library</b>. Trong <b>Repository permissions</b>, chọn <b>Contents → Read-only</b>. Giữ các quyền còn lại ở mặc định. Tạo mã và dán vào ô trên.</p>
+<a href="https://github.com/settings/personal-access-tokens/new?name=Coach+Nam+Reader&amp;contents=read&amp;expires_in=7" target="_blank" rel="noreferrer">Tạo mã trên GitHub ↗</a></details>
+<details><summary>Mở bằng tài khoản GitHub, không dùng mã</summary>
+<p>Dành cho cộng tác viên có quyền đọc. Đăng nhập GitHub, tải file index.html của kho riêng bằng nút Download raw file, rồi chọn file bên dưới. File chứa toàn bộ thư viện. Chỉ lưu trên thiết bị cá nhân và tải lại khi có bài mới.</p>
+<a href="https://github.com/giahuyvincenttran/coach-nam-library/blob/main/index.html" rel="noreferrer" target="_blank">Đến file trên GitHub ↗</a>
+<label for="file">Chọn bản thư viện đã tải</label>
+<input type="file" accept=".html" id="file"></details>
+</div>
+<div id="library" hidden>
+<div id="shelves" role="group" aria-label="Thư viện"></div>
+<nav><input type="search" id="query" placeholder="Tìm theo từ khóa hoặc mã bài…" aria-label="Tìm kiếm"><select id="topic" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option></select><select id="state" aria-label="Trạng thái"><option value="">Tất cả bài</option><option value="ready">Đã phân tích</option><option value="pending">Chờ nguyên văn</option></select></nav>
+<output id="count"></output><div id="results"></div>
+</div>
+<dialog id="help"><h2>Thiết lập Codex</h2>Dán đoạn này vào Codex của anh Nam. Những lần sau, mở đúng dự án rồi gửi link.<textarea readonly id="promptText" aria-label="Prompt"></textarea><button id="copy">Sao chép</button> <button id="closeHelp">Đóng</button></dialog>
+</main>
+<script src="./portal.js"></script></html>
